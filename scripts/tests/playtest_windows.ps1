@@ -290,8 +290,14 @@ foreach ($mode in $modes) {
             $buttonPoint = & $refToScreen 1760.0 $UtilityButtonY
             & $sendMouseMove $buttonPoint[0] $buttonPoint[1]
             foreach ($buttonState in @('hover', 'pressed', 'released')) {
-                if ($buttonState -eq 'pressed') { [PreviewDesktop]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero) }
-                if ($buttonState -eq 'released') { [PreviewDesktop]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero) }
+                if ($buttonState -eq 'pressed') {
+                    & $sendMouseMove $buttonPoint[0] $buttonPoint[1]
+                    [PreviewDesktop]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+                }
+                if ($buttonState -eq 'released') {
+                    & $sendMouseMove $buttonPoint[0] $buttonPoint[1]
+                    [PreviewDesktop]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+                }
                 Start-Sleep -Milliseconds 200
                 $buttonBitmap = New-Object System.Drawing.Bitmap($width, $height)
                 $buttonGraphics = [System.Drawing.Graphics]::FromImage($buttonBitmap)
@@ -299,6 +305,14 @@ foreach ($mode in $modes) {
                     $buttonGraphics.CopyFromScreen($point.X, $point.Y, 0, 0, $buttonBitmap.Size)
                     $buttonBitmap.Save((Join-Path $outDir ("desktop-$mode-button-$buttonState.png")))
                 } finally { $buttonGraphics.Dispose(); $buttonBitmap.Dispose() }
+            }
+            if (-not (Select-String -LiteralPath $logPath -Pattern '^UTILITY_PREVIEW_ACTIVATED$' -Quiet)) {
+                & $sendMouseMove $buttonPoint[0] $buttonPoint[1]
+                Start-Sleep -Milliseconds 50
+                [PreviewDesktop]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+                Start-Sleep -Milliseconds 50
+                [PreviewDesktop]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+                Start-Sleep -Milliseconds 150
             }
             if (-not (Select-String -LiteralPath $logPath -Pattern '^UTILITY_PREVIEW_ACTIVATED$' -Quiet)) { throw "End Turn native activation not received: $mode" }
             if (-not (Select-String -LiteralPath $logPath -Pattern '^UTILITY_PREVIEW_FOCUSED$' -Quiet)) { throw "End Turn native focus not received: $mode" }
