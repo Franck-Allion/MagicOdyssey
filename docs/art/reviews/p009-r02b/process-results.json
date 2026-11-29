@@ -1,0 +1,14 @@
+﻿{
+    "gpu":  0,
+    "measure":  0,
+    "art002":  0,
+    "equipment-default":  1,
+    "equipment-1920x1080":  1,
+    "equipment-1280x720":  1,
+    "protection-default":  1,
+    "protection-1920x1080":  1,
+    "protection-1280x720":  1,
+    "mixed-default":  1,
+    "mixed-1920x1080":  1,
+    "mixed-1280x720":  1
+}

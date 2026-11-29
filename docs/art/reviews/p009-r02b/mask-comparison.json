@@ -1,0 +1,26 @@
+{
+  "frame_v03_gem_mask.svg": {
+    "off_crystal_area": 2344,
+    "coverage": {
+      "crown": 86.16,
+      "bridge": 63.05,
+      "footer": 3.75
+    }
+  },
+  "frame_spell_v01_gem_mask.svg": {
+    "off_crystal_area": 789,
+    "coverage": {
+      "crown": 85.38,
+      "bridge": 68.09,
+      "footer": 55.63
+    }
+  },
+  "frame_equipment_v01_gem_mask.svg": {
+    "off_crystal_area": 0,
+    "coverage": {
+      "crown": 85.38,
+      "bridge": 82.25,
+      "footer": 82.67
+    }
+  }
+}

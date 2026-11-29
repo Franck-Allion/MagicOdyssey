@@ -31,6 +31,7 @@ class Content extends RefCounted:
 	var tribe: String
 	var rules: String
 	var keywords: Array[KeywordSpan] = []
+	var category_label: String = ""
 	func _init(card_title: String = "", card_category: Category = Category.CREATURE,
 			card_tribe: String = "", card_rules: String = "") -> void:
 		title = card_title
@@ -131,6 +132,8 @@ func configure(data: Content, custom_rules_bounds: Rect2 = Rect2(), custom_type_
 		cursor = span.start+span.length
 	var display_font: Font = TOKENS.THEME.get_font(&"font", &"CardTitle")
 	var type_text: String = category_name(data.category) + (" · " + data.tribe if data.category == Category.CREATURE and not data.tribe.is_empty() else "")
+	if data.category == Category.EQUIPMENT and not data.category_label.is_empty():
+		type_text = data.category_label
 	if display_font.get_string_size(type_text, HORIZONTAL_ALIGNMENT_LEFT, -1, active_type_size).x > active_type_bounds.size.x:
 		overflow_reason = "Type/tribe line exceeds its supported width."
 		return ERR_PARAMETER_RANGE_ERROR

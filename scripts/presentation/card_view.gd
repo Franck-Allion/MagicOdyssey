@@ -94,6 +94,8 @@ func apply_model(p_model: RefCounted, p_variant: RefCounted = null) -> Error:
 		_model.rules
 	)
 	content_data.keywords = _model.keywords
+	if _model.category == CardContentOverlay.Category.EQUIPMENT:
+		content_data.category_label = _model.equipment_label()
 
 	var content_err: Error = content_overlay.configure(
 		content_data, _variant.rules_bounds, _variant.category_bounds,
@@ -110,19 +112,12 @@ func apply_model(p_model: RefCounted, p_variant: RefCounted = null) -> Error:
 		stat_overlay.set_printed_values(_model.cost, _model.attack, _model.max_health, _model.native_armor)
 		if _model.shield > 0:
 			stat_overlay.set_shield_overlay(_model.shield)
-	elif _model.category == CardContentOverlay.Category.SPELL:
+	else:
 		var mana: Control = (MANA_OVERLAY as GDScript).new()
 		mana.name = "Mana"
 		mana_overlay = mana
 		add_child(mana_overlay)
 		mana_overlay.call(&"set_mana", _model.cost)
-	else:
-		# Equipment (backward-compatible fallback until P009-R02B)
-		category_overlay = CardCategoryOverlay.new()
-		category_overlay.name = "CategoryOverlay"
-		category_overlay.category = _model.category
-		category_overlay.set("_mana", _model.cost)
-		add_child(category_overlay)
 
 	return OK
 

@@ -5,6 +5,15 @@ extends RefCounted
 
 const CONTENT: GDScript = preload("res://scripts/presentation/card_content_overlay.gd")
 
+enum EquipmentKind { UNSPECIFIED, WEAPON, PROTECTION }
+var equipment_kind: EquipmentKind = EquipmentKind.UNSPECIFIED
+
+func equipment_label() -> String:
+	match equipment_kind:
+		EquipmentKind.WEAPON: return "Weapon"
+		EquipmentKind.PROTECTION: return "Protection"
+		_: return "Equipment"
+
 ## Shared card presentation properties
 var card_id: String = ""
 var title: String = ""
@@ -54,7 +63,8 @@ static func create_spell(p_title: String, p_cost: int, p_rarity: StringName,
 
 static func create_equipment(p_title: String, p_cost: int, p_rarity: StringName,
 		p_rules: String, p_illustration: Texture2D = null,
-		p_id: String = "") -> RefCounted:
+		p_id: String = "", p_kind: EquipmentKind = EquipmentKind.UNSPECIFIED) -> RefCounted:
 	var m: RefCounted = (load("res://scripts/presentation/card_presentation_model.gd") as GDScript).new(p_title, CardContentOverlay.Category.EQUIPMENT, p_cost, p_rarity, p_rules, p_illustration)
 	m.card_id = p_id
+	m.equipment_kind = p_kind
 	return m

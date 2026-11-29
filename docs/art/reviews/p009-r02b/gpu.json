@@ -1,0 +1,87 @@
+{
+  "failed": 0,
+  "gpu": "NVIDIA GeForce GTX 1660 Ti",
+  "measurements": [
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "1080p",
+      "rules_font": 48,
+      "scenario": "equipment",
+      "title": "Runic Blade"
+    },
+    {
+      "category_font": 36,
+      "kind": "Protection",
+      "resolution": "1080p",
+      "rules_font": 48,
+      "scenario": "equipment",
+      "title": "Bastion Armor"
+    },
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "1080p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Runic Blade"
+    },
+    {
+      "category_font": 36,
+      "kind": "Protection",
+      "resolution": "1080p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Bastion Armor"
+    },
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "1080p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Runic Blade"
+    },
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "720p",
+      "rules_font": 48,
+      "scenario": "equipment",
+      "title": "Runic Blade"
+    },
+    {
+      "category_font": 36,
+      "kind": "Protection",
+      "resolution": "720p",
+      "rules_font": 48,
+      "scenario": "equipment",
+      "title": "Bastion Armor"
+    },
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "720p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Runic Blade"
+    },
+    {
+      "category_font": 36,
+      "kind": "Protection",
+      "resolution": "720p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Bastion Armor"
+    },
+    {
+      "category_font": 36,
+      "kind": "Weapon",
+      "resolution": "720p",
+      "rules_font": 48,
+      "scenario": "mixed",
+      "title": "Runic Blade"
+    }
+  ],
+  "passed": 89
+}

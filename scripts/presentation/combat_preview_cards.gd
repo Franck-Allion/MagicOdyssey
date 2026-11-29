@@ -45,6 +45,16 @@ func set_custom_cards(models: Array) -> void:
 
 func _get_scenario_models() -> Array:
 	match preview_scenario:
+		"equipment", "weapon", "protection":
+			var items: Array[RefCounted] = [
+				MODEL.create_equipment("Runic Blade", 2, &"rare", "Equipped creature gains +2 Attack.", ART, "equip_runic_blade", CardPresentationModel.EquipmentKind.WEAPON),
+				MODEL.create_equipment("Bastion Armor", 3, &"uncommon", "Equipped creature gains +2 Armor.", ART, "equip_bastion_armor", CardPresentationModel.EquipmentKind.PROTECTION)
+			]
+			if preview_scenario == "weapon":
+				return [items[0]]
+			if preview_scenario == "protection":
+				return [items[1]]
+			return items
 		"spells", "spell", "spells_only":
 			return [
 				MODEL.create_spell("Fireball", 3, &"rare", "Deal 4 damage to target enemy creature.", ART, "spell_fireball"),
@@ -75,13 +85,13 @@ func _get_scenario_models() -> Array:
 			return [
 				MODEL.create_creature("Arcane Knight", 1, &"common", 2, 3, "Human", "Whenever this creature attacks, gain 1 Shield.", 0, 0, ART),
 				MODEL.create_spell("Fireball", 3, &"rare", "Deal 4 damage to target enemy creature.", ART, "spell_fireball"),
-				MODEL.create_equipment("Runic Relic", 3, &"uncommon", "Equipped creature gains +2 Armor and Taunt.", ART),
+				MODEL.create_equipment("Runic Blade", 2, &"rare", "Equipped creature gains +2 Attack.", ART, "equip_runic_blade", CardPresentationModel.EquipmentKind.WEAPON),
 				MODEL.create_creature("Astral Weaver", 4, &"epic", 3, 4, "Elf", "Battlecry: Return an allied creature to your hand.", 0, 0, ART),
 				MODEL.create_spell("Mending Light", 2, &"common", "Restore 3 Health to target allied creature.", ART, "spell_heal"),
-				MODEL.create_equipment("Voidbound Talisman", 2, &"rare", "At the start of your turn, add 1 Mana Crystal.", ART),
+				MODEL.create_equipment("Bastion Armor", 3, &"uncommon", "Equipped creature gains +2 Armor.", ART, "equip_bastion_armor", CardPresentationModel.EquipmentKind.PROTECTION),
 				MODEL.create_creature("Celestial Warden", 6, &"legendary", 5, 6, "Archon", "Whenever an enemy attacks your hero, retaliate for 2 damage.", 0, 0, ART),
 				MODEL.create_spell("Arcane Barrier", 2, &"uncommon", "Grant 3 Shield to target allied creature.", ART, "spell_barrier"),
-				MODEL.create_equipment("Obsidian Blade", 4, &"epic", "Equipped creature gains +3 Attack and Piercing.", ART),
+				MODEL.create_equipment("Runic Blade", 2, &"epic", "Equipped creature gains +2 Attack.", ART, "equip_runic_blade", CardPresentationModel.EquipmentKind.WEAPON),
 				MODEL.create_spell("Martial Blessing", 2, &"common", "Target allied creature gains +2 Attack until end of turn.", ART, "spell_blessing")
 			]
 

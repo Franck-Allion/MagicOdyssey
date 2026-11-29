@@ -1,0 +1,176 @@
+{
+  "crystal_contours": {
+    "crown": [
+      [
+        543,
+        23
+      ],
+      [
+        566,
+        48
+      ],
+      [
+        543,
+        84
+      ],
+      [
+        522,
+        48
+      ]
+    ],
+    "bridge": [
+      [
+        543,
+        823
+      ],
+      [
+        569,
+        851
+      ],
+      [
+        543,
+        890
+      ],
+      [
+        517,
+        851
+      ]
+    ],
+    "footer": [
+      [
+        543,
+        1323
+      ],
+      [
+        569,
+        1354
+      ],
+      [
+        543,
+        1395
+      ],
+      [
+        517,
+        1354
+      ]
+    ]
+  },
+  "gems": {
+    "crown": {
+      "crystal_xyxy": [
+        522,
+        23,
+        566,
+        84
+      ],
+      "area": 1373,
+      "mask_coverage_percent": 83.08
+    },
+    "bridge": {
+      "crystal_xyxy": [
+        517,
+        823,
+        569,
+        890
+      ],
+      "area": 1780,
+      "mask_coverage_percent": 80.16
+    },
+    "footer": {
+      "crystal_xyxy": [
+        517,
+        1323,
+        569,
+        1395
+      ],
+      "area": 1908,
+      "mask_coverage_percent": 80.81
+    }
+  },
+  "mask_outside_crystals": 0,
+  "rarities": {
+    "common": {
+      "outside_crystals": 0,
+      "alpha_changes": 0,
+      "gem_changes": {
+        "crown": 1226,
+        "bridge": 1517,
+        "footer": 1639
+      }
+    },
+    "uncommon": {
+      "outside_crystals": 0,
+      "alpha_changes": 0,
+      "gem_changes": {
+        "crown": 1225,
+        "bridge": 1516,
+        "footer": 1638
+      }
+    },
+    "rare": {
+      "outside_crystals": 0,
+      "alpha_changes": 0,
+      "gem_changes": {
+        "crown": 1226,
+        "bridge": 1517,
+        "footer": 1638
+      }
+    },
+    "epic": {
+      "outside_crystals": 0,
+      "alpha_changes": 0,
+      "gem_changes": {
+        "crown": 1226,
+        "bridge": 1517,
+        "footer": 1639
+      }
+    },
+    "legendary": {
+      "outside_crystals": 0,
+      "alpha_changes": 0,
+      "gem_changes": {
+        "crown": 1226,
+        "bridge": 1517,
+        "footer": 1638
+      }
+    }
+  },
+  "glyph": {
+    "weapon": {
+      "ink_xyxy": [
+        477,
+        912,
+        609,
+        946
+      ],
+      "center": [
+        543.0,
+        929.0
+      ],
+      "margins_to_plate": [
+        277,
+        14,
+        277,
+        5
+      ]
+    },
+    "protection": {
+      "ink_xyxy": [
+        460,
+        911,
+        626,
+        938
+      ],
+      "center": [
+        543.0,
+        924.5
+      ],
+      "margins_to_plate": [
+        260,
+        13,
+        260,
+        13
+      ]
+    }
+  }
+}

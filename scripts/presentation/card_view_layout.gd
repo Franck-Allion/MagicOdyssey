@@ -38,3 +38,8 @@ const SPELL_RULES_BOUNDS: Rect2 = Rect2(140, 990, 806, 240)
 const SPELL_TYPE_BOUNDS: Rect2 = Rect2(180, 908, 726, 38)
 const SPELL_TYPE_SIZE: int = 36
 const SPELL_TYPE_GLYPH_SPACING: int = 5
+
+## Equipment plate clears rivets at x140 and x947 and bridge tip at y905.
+const EQUIPMENT_TYPE_BOUNDS: Rect2 = Rect2(200, 910, 686, 38)
+const EQUIPMENT_TYPE_SIZE: int = 36
+const EQUIPMENT_RULES_BOUNDS: Rect2 = Rect2(140, 990, 806, 290)

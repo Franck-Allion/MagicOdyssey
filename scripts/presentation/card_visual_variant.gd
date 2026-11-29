@@ -10,6 +10,8 @@ const GEM_TREATMENT: GDScript = preload("res://scripts/presentation/rarity_gem_t
 
 const MASTER_CREATURE_FRAME: Texture2D = preload("res://assets/_source/lot1/cards/frames/mo_card_frame_master_v03.png")
 const PRODUCTION_SPELL_FRAME: Texture2D = preload("res://assets/textures/cards/mo_card_frame_spell_v01.png")
+const EQUIPMENT_FRAME: Texture2D = preload("res://assets/textures/cards/mo_card_frame_equipment_v01.png")
+const EQUIPMENT_MASK: Texture2D = preload("res://assets/textures/cards/frame_equipment_v01_gem_mask.svg")
 
 var category: CardContentOverlay.Category = CardContentOverlay.Category.CREATURE
 var frame_texture: Texture2D = MASTER_CREATURE_FRAME
@@ -58,11 +60,12 @@ static func create_spell_variant() -> RefCounted:
 static func create_equipment_variant() -> RefCounted:
 	var v: RefCounted = (load("res://scripts/presentation/card_visual_variant.gd") as GDScript).new()
 	v.category = CardContentOverlay.Category.EQUIPMENT
-	v.frame_texture = MASTER_CREATURE_FRAME
-	v.category_bounds = CardViewLayout.TYPE_BOUNDS
-	v.category_size = CardViewLayout.TYPE_SIZE
-	v.rules_bounds = CardViewLayout.RULES_BOUNDS
-	v.rarity_mask = RarityGemTreatment.MASK
+	v.frame_texture = EQUIPMENT_FRAME
+	v.illustration_bounds = Rect2(124, 203, 838, 646)
+	v.category_bounds = CardViewLayout.EQUIPMENT_TYPE_BOUNDS
+	v.category_size = CardViewLayout.EQUIPMENT_TYPE_SIZE
+	v.rules_bounds = CardViewLayout.EQUIPMENT_RULES_BOUNDS
+	v.rarity_mask = EQUIPMENT_MASK
 	v.supports_creature_stats = false
 	return v
 

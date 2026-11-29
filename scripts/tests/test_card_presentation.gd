@@ -18,6 +18,7 @@ const SPELL_FRAME: Texture2D = preload("res://assets/textures/cards/mo_card_fram
 
 
 func run_suite(asserts: TestAsserts, failure_mode: bool = false) -> void:
+	_test_equipment(asserts)
 	_test_asset_availability(asserts)
 	_test_presentation_initialization(asserts)
 	_test_attack_and_health_inlays(asserts)
@@ -724,3 +725,33 @@ func _test_intentional_failure(asserts: TestAsserts) -> void:
 	asserts.set_current_test("card_presentation:intentional_failure_mode")
 	print(">>> Triggering intentional failing assertion for presentation suite verification...")
 	asserts.assert_true(false, "Deliberate failure triggered for presentation negative test verification (--test-failure-mode)")
+
+func _test_equipment(asserts: TestAsserts) -> void:
+	asserts.set_current_test("equipment_shared_contract")
+	var variant: RefCounted = VARIANT.create_equipment_variant()
+	asserts.assert_equal(variant.frame_texture.get_size(), Vector2(1086,1448), "Equipment dimensions")
+	asserts.assert_equal(variant.rarity_mask, VARIANT.EQUIPMENT_MASK, "Dedicated Equipment mask")
+	asserts.assert_false(variant.supports_creature_stats, "Equipment has no stats")
+	for kind: CardPresentationModel.EquipmentKind in [CardPresentationModel.EquipmentKind.WEAPON, CardPresentationModel.EquipmentKind.PROTECTION]:
+		for cost: int in [0,1,2,3,10]:
+			var model: RefCounted = MODEL.create_equipment("Runic Blade",cost,&"rare","Equipped creature gains +2 Attack.",null,"",kind)
+			var view: CardView = CardView.new()
+			asserts.assert_equal(view.apply_model(model),OK,"Equipment composes")
+			asserts.assert_equal(view.content_overlay.type_label.text,model.equipment_label(),"Equipment kind renders")
+			asserts.assert_true(view.mana_overlay is CardManaOverlay,"Shared mana")
+			asserts.assert_equal(view.mana_overlay.get("_mana"),cost,"Correct mana cost")
+			asserts.assert_true(view.stat_overlay == null and view.category_overlay == null,"No stats or rosettes")
+			asserts.assert_equal(view.content_overlay.active_rules_bounds,CardViewLayout.EQUIPMENT_RULES_BOUNDS,"Wide Equipment rules")
+			var accepted: CardContentOverlay.Content = view.content_overlay.accepted_content
+			var oversized: CardContentOverlay.Content = CardContentOverlay.Content.new("Unbreakable".repeat(100),CardContentOverlay.Category.EQUIPMENT,"","A long equipment rule.")
+			asserts.assert_equal(view.content_overlay.configure(oversized),ERR_PARAMETER_RANGE_ERROR,"Overflow rejected")
+			asserts.assert_equal(view.content_overlay.accepted_content,accepted,"Accepted content preserved")
+			view.free()
+	for rarity: StringName in [&"common",&"uncommon",&"rare",&"epic",&"legendary"]:
+		var a: ShaderMaterial = GEM_TREATMENT.create_material(rarity,true,variant.rarity_mask)
+		var b: ShaderMaterial = GEM_TREATMENT.create_material(rarity,true,variant.rarity_mask)
+		asserts.assert_false(a==b,"Independent materials")
+		asserts.assert_equal(a.get_shader_parameter("gem_mask"),variant.rarity_mask,"Mask injection")
+	var frame: Image = variant.frame_texture.get_image()
+	asserts.assert_equal(frame.get_pixel(543,1100).a,1.0,"Opaque effect panel")
+	asserts.assert_equal(frame.get_pixel(543,500).a,0.0,"Clear illustration opening")

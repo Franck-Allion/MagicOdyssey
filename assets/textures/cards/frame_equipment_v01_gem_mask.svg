@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1448" viewBox="0 0 1086 1448">
+  <rect width="1086" height="1448" fill="black"/>
+  <g fill="white">
+    <path id="crown" d="M543 25 L564 48 L543 82 L524 48 Z"/>
+    <path id="bridge" d="M543 825 L566 851 L543 887 L520 851 Z"/>
+    <path id="footer" d="M543 1325 L566 1354 L543 1392 L520 1354 Z"/>
+  </g>
+</svg>

@@ -118,7 +118,7 @@ foreach ($mode in $modes) {
         } finally { $graphics.Dispose(); $bitmap.Dispose() }
         # Real Windows pointer hover verification across player hand
         if (-not $EditorPreview) {
-            $mixedSpellCheck = $CardScenario -eq 'mixed' -and $HandCount -eq 10
+            $mixedSpellCheck = $CardScenario -in @('mixed', 'equipment', 'weapon', 'protection') -and $HandCount -eq 10
             $scale = [Math]::Min($width / 1920.0, $height / 1080.0)
             $gameW = 1920.0 * $scale
             $gameH = 1080.0 * $scale
@@ -251,9 +251,9 @@ foreach ($mode in $modes) {
                 Start-Sleep -Milliseconds 250
                 if ($mixedSpellCheck) {
                     $handTarget = (Select-String -LiteralPath $logPath -Pattern '^SLOT_REVIEW_HAND ' | Select-Object -Last 1).Line
-                    if ($handTarget -ne 'SLOT_REVIEW_HAND 4') { throw "Expected raised Mending Light at $mode, got $handTarget" }
+                    if ($handTarget -ne 'SLOT_REVIEW_HAND 4') { throw "Expected raised card 4 in $CardScenario at $mode, got $handTarget" }
                     if (@(Select-String -LiteralPath $logPath -Pattern '^SLOT_ENTER ').Count -ne $hoverEvents) { throw 'Slot hover leaked through raised Spell' }
-                    Write-Output "$mode : native Mending Light inspection and slot hover isolation PASS"
+                    Write-Output "$mode : native $CardScenario card 4 inspection and slot hover isolation PASS"
                     & $sendMouseMove $raisedPoint[0] $raisedPoint[1]
                 }
                 & $slotClick
