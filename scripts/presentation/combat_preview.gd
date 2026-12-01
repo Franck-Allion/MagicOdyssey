@@ -30,6 +30,10 @@ func _report_ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		var screen: CombatScreen = get_node("CombatScreen") as CombatScreen
+		if screen.inspection != null and screen.inspection.panel.visible:
+			screen.inspection.close()
+			return
 		get_tree().quit(0)
 
 ## Explicit standalone review flags only; no game state or automatic combat.
@@ -37,6 +41,9 @@ func _configure_review() -> void:
 	var screen: CombatScreen = get_node("CombatScreen") as CombatScreen
 	var fan: CombatPreviewCards = screen.get_node("CombatLayout/PlayerHandZone/Fan") as CombatPreviewCards
 	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--preview-inspector="):
+			InspectionDemo.populate(screen, argument.trim_prefix("--preview-inspector="))
+			print("INSPECTOR_REVIEW_READY")
 		if argument.begins_with("--preview-tokens="):
 			CreatureTokenDemo.populate(screen, argument.trim_prefix("--preview-tokens="))
 			print("TOKEN_REVIEW_READY %s" % argument.trim_prefix("--preview-tokens="))

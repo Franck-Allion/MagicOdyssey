@@ -20,8 +20,8 @@ The project owner has inspected the live runtime rendering of the card presentat
 | Card Category | Frame Asset | Artwork Status | Geometry & Overlay Features | Acceptance Review Link |
 |---|---|---|---|---|
 | **CREATURE** | Master Frame v03 (`mo_card_frame_master_v03.png`) | **Approved (ART-002)** | Attack/Health circular rosettes, Armor/Shield auxiliary plaques, narrow rules column, three rarity crystals, shared mana housing. | [AUDIT-002 Report](../../audits/AUDIT-002/) |
-| **SPELL** | Spell Frame v01 (`mo_card_frame_spell_v01.png`) | **Approved (P009-R01C)** | Pure mana housing (zero combat sockets), calibrated optical category ribbon ($y=922.0$), enlarged $806 \times 240\text{ px}$ description panel, calibrated 3-crystal vector mask (`frame_spell_v01_gem_mask.svg`). | [P009-R01C Review](../p009-r01c/review.md) |
-| **EQUIPMENT** | Equipment Frame v01 (`mo_card_frame_equipment_v01.png`) | **Approved (P009-R02B)** | Dedicated frame, dynamic Weapon & Protection category badges ($y=929.0$ and $y=924.5$), enlarged $806 \times 240\text{ px}$ description panel, calibrated 3-crystal vector mask (`frame_equipment_v01_gem_mask.svg`). | [P009-R02B Review](../p009-r02b/review.md) |
+| **SPELL** | Spell Frame v01 (`mo_card_frame_spell_v01.png`) | **Approved (P009-R01C)** | Pure mana housing (zero combat sockets), calibrated 36 source px category text (reservation center $y=927.0$), enlarged $806 \times 240\text{ px}$ description panel, calibrated 3-crystal vector mask (`frame_spell_v01_gem_mask.svg`). | [P009-R01C Review](../p009-r01c/review.md) |
+| **EQUIPMENT** | Equipment Frame v01 (`mo_card_frame_equipment_v01.png`) | **Approved (P009-R02B)** | Dedicated frame, dynamic Weapon & Protection category badges ($y=929.0$ and $y=924.5$), enlarged $806 \times 290\text{ px}$ description panel, calibrated 3-crystal vector mask (`frame_equipment_v01_gem_mask.svg`). | [P009-R02B Review](../p009-r02b/review.md) |
 
 ### Visual Consistency & Interaction Approvals
 - **Shared Card Back:** Preserved across all face-down representations (`res://assets/_source/lot1/hud/opponent/mo_hud_opponent_card_back_v01.png`).

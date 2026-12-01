@@ -1,5 +1,24 @@
 class_name CardPresentationModel
 extends RefCounted
+
+func snapshot() -> CardPresentationModel:
+	var value: CardPresentationModel = CardPresentationModel.new()
+	value.card_id = card_id
+	value.title = title
+	value.category = category
+	value.cost = cost
+	value.rarity = rarity
+	value.rules = rules
+	value.illustration = illustration
+	value.equipment_kind = equipment_kind
+	value.tribe = tribe
+	value.attack = attack
+	value.max_health = max_health
+	value.native_armor = native_armor
+	value.shield = shield
+	for span: CardContentOverlay.KeywordSpan in keywords:
+		value.keywords.append(CardContentOverlay.KeywordSpan.new(span.start, span.length))
+	return value
 ## Typed presentation model separating shared card presentation data from creature-specific stats.
 ## Adheres to Interface Segregation Principle: Spells do not require dummy combat stats or sockets.
 

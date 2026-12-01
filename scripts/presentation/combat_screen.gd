@@ -26,6 +26,7 @@ var _slots_initialized: bool = false
 var _selected_slot: BattlefieldSlot
 var _current_hud_view_model: CombatHudViewModel
 var _utility_hud_initialized: bool = false
+var inspection: InspectionController
 
 ## Node references to authoritative presentation regions
 @onready var background_layer: Control = $BackgroundLayer
@@ -61,6 +62,10 @@ func _ready() -> void:
 	_connect_opponent_resource_labels()
 	_setup_utility_hud()
 	_initialize_slots()
+	inspection = InspectionController.new()
+	inspection.name = "Inspection"
+	add_child(inspection)
+	inspection.setup(self)
 
 ## One registry, built in visual top-to-bottom, left-to-right order.
 ## Invalid scene configuration fails closed; no partial board can be selected.

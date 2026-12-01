@@ -50,6 +50,9 @@ func _init() -> void:
 
 
 func _run_registered_suites(asserts: TestAsserts, failure_mode: bool) -> void:
+	print("[RUN] TestInspection")
+	var inspection_suite: TestInspection = preload("res://scripts/tests/test_inspection.gd").new()
+	inspection_suite.run_suite(asserts, failure_mode)
 	# Explicit suite registry for deterministic execution order.
 	print("[RUN] TestHarnessSelf")
 	var self_suite: TestHarnessSelf = TestHarnessSelfScript.new()

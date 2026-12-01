@@ -1,5 +1,8 @@
 class_name CombatPreviewCards
 extends Control
+
+signal inspection_requested(model: CardPresentationModel, index: int)
+var inspection_input_blocked: bool = false
 ## Static presentation samples and Hearthstone-style hover inspection.
 ## Presentation-only: no gameplay card selection, placement, commands, or dragging.
 
@@ -107,8 +110,23 @@ func _notification(what: int) -> void:
 			set_process(true)
 
 func _gui_input(event: InputEvent) -> void:
-	if face_down:
+	if face_down or inspection_input_blocked:
 		return
+	if event is InputEventMouseButton:
+		var click: InputEventMouseButton = event as InputEventMouseButton
+		if click.pressed and click.button_index == MOUSE_BUTTON_RIGHT:
+			var index: int = _target_index
+			if index >= 0:
+				var raised: Control = get_child(index) as Control
+				var local_point: Vector2 = raised.get_global_transform().affine_inverse() * click.global_position
+				if not Rect2(Vector2.ZERO, raised.size).has_point(local_point):
+					index = -1
+			if index < 0:
+				index = pick_card_at_global(click.global_position)
+			if index >= 0:
+				var card: CardView = get_child(index) as CardView
+				inspection_requested.emit(card.get_model().snapshot(), index)
+				accept_event()
 	if event is InputEventMouseMotion:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
 		_on_pointer_motion(motion.global_position)
@@ -119,7 +137,7 @@ func _has_point(point: Vector2) -> bool:
 	return not face_down and pick_card_at(point) >= 0
 
 func _input(event: InputEvent) -> void:
-	if face_down:
+	if face_down or inspection_input_blocked:
 		return
 	if event is InputEventMouseMotion:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
