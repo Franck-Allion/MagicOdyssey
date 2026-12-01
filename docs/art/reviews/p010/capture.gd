@@ -1,5 +1,5 @@
 ﻿extends SceneTree
-const OUT: String = "res://docs/art/reviews/p010/"
+const OUT: String = "res://build/p010-r01/gpu/"
 const SCREEN: PackedScene = preload("res://scenes/combat/combat_screen.tscn")
 var checks: TestAsserts = TestAsserts.new()
 var measurements: Array[Dictionary] = []
@@ -38,6 +38,7 @@ func _click(vp: SubViewport, point: Vector2, button: MouseButton = MOUSE_BUTTON_
 	await process_frame
 
 func _run() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	for dimensions: Vector2i in [Vector2i(1920,1080),Vector2i(1280,720)]:
 		var suffix: String = "%dp" % dimensions.y
 		var vp: SubViewport = SubViewport.new()
@@ -58,6 +59,7 @@ func _run() -> void:
 		await _save(vp,"closed_mixed_hand_"+suffix)
 		InspectionDemo.populate(screen)
 		await _save(vp,"closed_full_board_"+suffix)
+		await _check_hand_tooltip_priority(vp, screen, baseline_fan)
 		await _click(vp,Vector2(741,282))
 		checks.assert_true(controller.panel.visible,"Token click opens inspector")
 		checks.assert_equal(controller.selected_id,&"inspection_01","Slot instance maps to buffed creature")
@@ -133,6 +135,44 @@ func _run() -> void:
 	file.store_string(JSON.stringify({"passed":checks.passed_count,"failed":checks.failed_count,"measurements":measurements},"  ")+"\n")
 	print("P010_GPU %d passed %d failed" % [checks.passed_count,checks.failed_count])
 	quit(0 if checks.failed_count==0 else 1)
+
+func _move(vp: SubViewport, point: Vector2) -> void:
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = point
+	motion.global_position = point
+	vp.push_input(motion, true)
+	await _settle()
+
+func _check_hand_tooltip_priority(vp: SubViewport, screen: CombatScreen, fan: CombatPreviewCards) -> void:
+	var controller: InspectionController = screen.inspection
+	var slot_point: Vector2 = Vector2(921,582)
+	await _move(vp, Vector2(741,582))
+	checks.assert_true(controller.tooltip.visible and not controller.hovered_id.is_empty(), "Uncovered Creature shows tactical tooltip")
+	checks.assert_false(controller._tooltip_duration.is_empty(), "Creature hover tracks duration")
+	await _move(vp, Vector2(904,880))
+	checks.assert_equal(fan.get_hovered_index(), 4, "Pointer still raises a hand card")
+	checks.assert_false(controller.tooltip.visible, "Hand hover hides tactical tooltip")
+	checks.assert_equal(controller.hovered_id, &"", "Hand hover clears tooltip subject")
+	checks.assert_equal(controller._tooltip_duration, "", "Hand hover clears tooltip duration")
+	fan.set_inspected_card(4)
+	await _move(vp, slot_point)
+	checks.assert_equal(fan.pick_card_at_global(slot_point), 4, "Raised card covers the Creature test point")
+	# A queued slot hover must not expose the Creature through the raised card.
+	screen.slot_hovered.emit(BattlefieldSlot.Camp.PLAYER, 3, BattlefieldSlot.Row.ATTACK)
+	await _settle()
+	checks.assert_false(controller.tooltip.visible, "Raised card suppresses underlying Creature tooltip")
+	var selected_before: BattlefieldSlot = screen.get_selected_slot()
+	await _click(vp, slot_point)
+	checks.assert_equal(screen.get_selected_slot(), selected_before, "Raised card blocks battlefield click")
+	await _click(vp, slot_point, MOUSE_BUTTON_RIGHT)
+	checks.assert_equal(controller.selected_id, &"hand_4", "Raised card retains right-click inspection")
+	controller.close()
+	await _move(vp, Vector2(960,500))
+	fan.set_inspected_card(-1, 0)
+	await _move(vp, slot_point)
+	checks.assert_true(controller.tooltip.visible, "Creature tooltip returns when uncovered")
+	checks.assert_equal(controller.hovered_id, &"inspection_14", "Uncovered Creature owns the tooltip")
+	await _move(vp, Vector2(960,500))
 
 func _scroll_to(panel: InspectorPanel, heading: String) -> void:
 	for child: Node in panel.rows.get_children():

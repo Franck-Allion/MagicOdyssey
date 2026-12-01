@@ -1,0 +1,46 @@
+{
+  "failed": 0,
+  "measurements": [
+    {
+      "resolution": "1080p",
+      "tooltip_position": "(32.0, 32.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "1080p",
+      "tooltip_position": "(1496.0, 32.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "1080p",
+      "tooltip_position": "(32.0, 788.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "1080p",
+      "tooltip_position": "(1496.0, 788.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "720p",
+      "tooltip_position": "(32.0, 32.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "720p",
+      "tooltip_position": "(1496.0, 32.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "720p",
+      "tooltip_position": "(32.0, 788.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    },
+    {
+      "resolution": "720p",
+      "tooltip_position": "(1496.0, 788.0)",
+      "tooltip_size": "(392.0, 260.0)"
+    }
+  ],
+  "passed": 120
+}

@@ -58,7 +58,7 @@ func open(instance_id: StringName) -> bool:
 	_fan.inspection_input_blocked = true
 	_return_snapshot = null
 	panel.back_button.hide()
-	tooltip.hide()
+	_clear_tooltip()
 	print("INSPECTOR_OPEN ", instance_id)
 	return true
 
@@ -69,7 +69,7 @@ func close() -> void:
 	_fan.inspection_input_blocked = false
 	if is_inside_tree():
 		_fan.call("_on_pointer_motion", get_global_mouse_position())
-	tooltip.hide()
+	_clear_tooltip()
 	selected_id = &""
 	_return_snapshot = null
 	print("INSPECTOR_CLOSED")
@@ -116,6 +116,9 @@ func _refresh(instance_id: StringName) -> void:
 		panel.scroll.set_deferred("scroll_vertical", position_before)
 		print("INSPECTOR_REFRESH ", instance_id)
 	if hovered_id == instance_id and tooltip.visible:
+		if _hand_owns_pointer():
+			_clear_tooltip()
+			return
 		var snapshot: InspectionSnapshot = provider.resolve(instance_id)
 		tooltip.present(snapshot.tooltip_text(), get_local_mouse_position(), size)
 		if snapshot.duration_signature() != _tooltip_duration:
@@ -126,8 +129,7 @@ func _removed(instance_id: StringName) -> void:
 	if selected_id == instance_id:
 		close()
 	if hovered_id == instance_id:
-		hovered_id = &""
-		tooltip.hide()
+		_clear_tooltip()
 	if _return_snapshot != null and _return_snapshot.instance_id == instance_id:
 		_return_snapshot = null
 		panel.back_button.hide()
@@ -144,6 +146,14 @@ func _slot_selected(camp: int, column: int, row: int) -> void:
 	if not instance_id.is_empty():
 		open(instance_id)
 
+func _hand_owns_pointer() -> bool:
+	return _fan.pick_card_at_global(get_global_mouse_position()) >= 0
+
+func _clear_tooltip() -> void:
+	hovered_id = &""
+	_tooltip_duration = ""
+	tooltip.hide()
+
 func _process(_delta: float) -> void:
 	for index: int in _hand_sources.keys():
 		if index >= _fan.get_child_count() or (_fan.get_child(index) as CardView).get_model() != _hand_sources[index]:
@@ -156,23 +166,13 @@ func _process(_delta: float) -> void:
 		if token == null or token.get_view_model() == null or token.get_view_model().instance_id != instance_id:
 			_slots.erase(identity)
 			provider.erase(instance_id)
-	if panel.visible:
-		tooltip.hide()
+	if panel.visible or _hand_owns_pointer():
+		_clear_tooltip()
 		return
 	var subject_id: StringName = _slots.get(_hovered_slot, &"")
-	if _fan.get_hovered_index() >= 0:
-		var index: int = _fan.get_hovered_index()
-		var card: CardView = _fan.get_child(index) as CardView
-		if card != null:
-			subject_id = StringName("hand_%d" % index)
-			var text: String = card.get_model().title + "\n" + card.get_model().rules
-			tooltip.present(text, get_local_mouse_position(), size)
-			hovered_id = subject_id
-			return
 	var snapshot: InspectionSnapshot = provider.resolve(subject_id)
 	if snapshot == null:
-		hovered_id = &""
-		tooltip.hide()
+		_clear_tooltip()
 		return
 	if hovered_id != subject_id:
 		print("INSPECTION_TOOLTIP ", subject_id)

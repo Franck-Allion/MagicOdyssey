@@ -72,3 +72,13 @@ When executing artistic tasks split into asset generation and engine integration
 - **Stage A (Art Asset Generation):** Produce standalone image assets (PNGs with transparency) matching visual specs. Iterate until owner visual approval. Commit approved assets at designated paths. Do not modify Godot scenes, scripts, or shaders during Stage A.
 - **Stage B (Technical Integration):** Integrate approved committed assets into Godot. Preserve existing resource APIs, shaders, and layout anchors. Validate at 1080p and 720p, run native tests, verify standalone Windows executable with ESC-to-quit, and capture review evidence for owner sign-off.
 - **Approval Invariant:** Automated tests alone never constitute artistic approval. Final visual acceptance is strictly reserved for the project owner.
+
+## 5. Context Efficiency
+
+- Read task-relevant specifications, source files, and the latest validation summaries. Start with targeted searches and Git diffs before exploring more broadly.
+- Reuse established contracts and utilities. Avoid speculative refactoring and unnecessary subagents.
+- Bound command output. Keep full logs locally and surface summaries with failures.
+- Run focused tests during iteration, then complete every applicable regression gate in the [agent protocol](specs/06-reference/03-agents-protocol.md) and the assigned prompt before reporting completion.
+- Generate task-relevant screenshots and retain approved historical goldens.
+- Keep reports concise and link the evidence. Omit repeated historical decisions and architecture descriptions unrelated to the change.
+- Correctness, normative conformance, and required validation take precedence over token savings.
