@@ -85,7 +85,7 @@
 
 | Prompt | Title | Status | Verification Evidence / Reference | Commit SHA |
 |---|---|:---:|---|:---:|
-| **P011** | Define `CardDefinition` | **TODO** | Typed `Resource`: `definition_id`, type, tribe, rarity, cost, base stats. | — |
+| **P011** | Define `CardDefinition` | **COMPLETED / TECH PASS** | Typed, Inspector-editable printed data with category validation and Q253 slot restrictions. 43 focused and 4,076 full native assertions passed, exit 0. [Contract and verification](p011-card-definition.md). | — |
 | **P012** | Ability & Operation Resources | **TODO** | `AbilityDefinition`, `TargetSpec`, `CostSpec`, `DurationSpec`, `EffectOperation`. | — |
 | **P013** | Catalog Validator | **TODO** | `CardCatalog` resource loader, duplicate detection, malformed `.tres` rejection. | — |
 | **P014** | Define First 5 Creatures | **TODO** | `.tres` resources for Humans & Elves (`human_recruit` .. `elf_healer`). | — |

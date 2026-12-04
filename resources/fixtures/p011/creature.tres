@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"fixture_creature"
+display_name = "Fixture Guard"
+rarity = 1
+mana_cost = 2
+tribe = 1
+base_attack = 2
+base_max_hp = 4
+base_armor = 1
+allowed_slots = Array[int]([0, 1])
