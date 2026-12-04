@@ -66,7 +66,7 @@ For every prompt execution:
 
 #### CombatScreen Art Production & Integration Roadmap (PLAN-001)
 
-The initial responsive layout (`P005`) and subsequent visual refinements (`P005-R01` through `P005-R09C`) have achieved **explicit project owner artistic approval and sign-off** ("I officially approve P005-R09 and the artistic composition of the CombatScreen"). `P005` is formally closed with status `TECH PASS / ART OWNER-APPROVED`, serving as the protected visual presentation baseline and authorizing progression to `P006`. (Note: Gate `G1` remains `NOT_VALIDATED` pending separate completion of `P006`–`P010`).
+The initial responsive layout (`P005`) and subsequent visual refinements (`P005-R01` through `P005-R09C`) have achieved **explicit project owner artistic approval and sign-off** ("I officially approve P005-R09 and the artistic composition of the CombatScreen"). `P005` is formally closed with status `TECH PASS / ART OWNER-APPROVED`, serving as the protected visual presentation baseline and authorizing progression to `P006`. The later [G1 assessment](../../docs/art/reviews/p010/owner-sign-off-2026-12-04.md) records closure after separate verification of P006–P010.
 
 To maintain engineering rigor and avoid combining asset creation with engine integration, all visual refinement is split into mandatory two-stage pairs:
 - **Stage A (Artistic Asset Generation):** Prompt specification, image generation, visual review, owner approval, and committing standalone PNG assets. No Godot code or scenes are modified.

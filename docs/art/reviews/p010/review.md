@@ -1,10 +1,10 @@
 # P010 contextual tooltips and unified inspection
 
-The shared inspector displays an original printed CardView on the left and a separate audit of supplied presentation state on the right. Creature, Spell and Equipment subjects share the same controller, panel and provider boundary. P010 owner artistic acceptance is pending. Final verification and the acceptance recommendation are recorded in [results.md](results.md).
+The shared inspector displays an original printed CardView on the left and a separate audit of supplied presentation state on the right. Creature, Spell and Equipment subjects share the same controller, panel and provider boundary. [Final verification](results.md), [owner sign-off and G1 closure](owner-sign-off-2026-12-04.md)
 
 ## Baseline and scope
 
-The reviewed baseline is `f75b7988f761f0160a89811b1e00113ce479af76`. P005, P008 and P009 owner sign-offs remain accepted. G1 remains NOT_VALIDATED.
+The reviewed baseline is `f75b7988f761f0160a89811b1e00113ce479af76`. P005, P008 and P009 owner sign-offs remain accepted.
 
 The implementation uses the existing frame assets, typography, rarity treatment, hand controller and V05 tokens. Preview creature data is explicitly synthetic presentation data. Spell targets and effects and Equipment bearer/effect details follow the Lot 1 catalogue. Arcane Barrier is permanent under the Lot 1 catalogue, superseding the illustrative one-turn shield in the older inspector sketch.
 
@@ -132,5 +132,5 @@ The preview is driven by presentation fixtures. Combat execution, inventory muta
 
 The present tooltip summarizes token state and the first two statuses, with the remainder in detailed inspection. Status descriptions and source identities are available in the audit. There is no separate per-icon hover hit map in the approved CreatureToken.
 
-Epic retains the accepted emerald rendering. The Q181 purple discrepancy remains tracked separately. P010 has no owner artistic sign-off, and G1 awaits formal acceptance.
+Epic retains the accepted emerald rendering. The Q181 purple discrepancy remains tracked separately.
 

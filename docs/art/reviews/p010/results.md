@@ -1,6 +1,6 @@
 # P010-R01 verification
 
-Baseline `e92460f`. Hand hover keeps the existing enlargement and clears the tactical tooltip, including its subject and duration. Hand picking also suppresses a stale battlefield hover beneath a raised card. Right-click still inspects the hand card. Uncovered Creatures retain their tooltip and left-click inspection. P010 owner art review is pending. P011 is TODO and G1 is NOT_VALIDATED.
+Baseline `e92460f`. Hand hover keeps the existing enlargement and clears the tactical tooltip, including its subject and duration. Hand picking also suppresses a stale battlefield hover beneath a raised card. Right-click still inspects the hand card. Uncovered Creatures retain their tooltip and left-click inspection. The owner approved P010 on 2026-12-04. [Owner sign-off and G1 closure](owner-sign-off-2026-12-04.md)
 
 ## Verification
 
