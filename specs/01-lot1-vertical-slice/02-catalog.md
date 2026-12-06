@@ -94,12 +94,14 @@ extends Resource
 enum AbilityMode { PASSIVE, ACTIVE, TRIGGERED }
 
 @export var mode: AbilityMode = AbilityMode.PASSIVE
-@export var activation_cost_mana: int = 0
-@export var trigger_event: StringName = &"" # e.g. &"ON_SUMMON", &"ON_DEATH"
+@export var activation_cost: CostSpec = null
+@export var trigger_event: TriggerEvent = TriggerEvent.NONE # e.g. ON_SUMMON, ON_DEATH
 @export var target_spec: TargetSpec = null
 @export var condition: ConditionSpec = null # e.g. row == ATTACK
 @export var operations: Array[EffectOperation] = []
 ```
+
+The [ability resource](../../scripts/catalog/ability_definition.gd) defines the typed trigger events. `activation_cost` is used for voluntary ability activation. Playing a card uses its printed `mana_cost`.
 
 ### 2.3 `EffectOperation.gd` (`res://scripts/catalog/effect_operation.gd`)
 ```gdscript
@@ -117,14 +119,16 @@ enum OpCode {
     MOVE_CARD_ZONE
 }
 
-enum StatType { ATK, HP_MAX, ARMOR }
-enum DurationType { PERMANENT, UNTIL_TURN_END, WHILE_EQUIPPED, WHILE_CONDITION_MET }
+enum StatType { NONE = -1, ATK = 0, HP_MAX, ARMOR }
 
 @export var op_code: OpCode = OpCode.DAMAGE
 @export var int_value: int = 0
-@export var stat_type: StatType = StatType.ATK
-@export var duration_type: DurationType = DurationType.PERMANENT
+@export var stat_type: StatType = StatType.NONE
+@export var duration: DurationSpec = null
+@export var target_spec: TargetSpec = null
 ```
+
+The [duration resource](../../scripts/catalog/duration_spec.gd) defines `PERMANENT`, `UNTIL_TURN_END`, `UNTIL_NEXT_TURN_START`, `WHILE_EQUIPPED` and `WHILE_CONDITION_MET`. Instantaneous operations leave `duration` unset. A condition-bound lifetime uses the enclosing ability's predicate. An operation target overrides its enclosing ability target when supplied. Spell operations can inherit the card's cast target.
 
 ---
 

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/catalog/target_spec.gd" id="target"]
+[ext_resource type="Script" path="res://scripts/catalog/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://scripts/catalog/effect_operation.gd" id="effect"]
+[ext_resource type="Script" path="res://scripts/catalog/duration_spec.gd" id="duration"]
+
+[sub_resource type="Resource" id="target"]
+script = ExtResource("target")
+relation = 1
+
+[sub_resource type="Resource" id="duration"]
+script = ExtResource("duration")
+kind = 0
+
+[sub_resource type="Resource" id="effect"]
+script = ExtResource("effect")
+op_code = 2
+int_value = 3
+duration = SubResource("duration")
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("ability")
+mode = 1
+operations = Array[ExtResource("effect")]([SubResource("effect")])
+
+[resource]
+script = ExtResource("card")
+definition_id = &"fixture_shield"
+display_name = "Fixture Shield"
+card_type = 1
+mana_cost = 2
+target_spec = SubResource("target")
+abilities = Array[ExtResource("ability")]([SubResource("cast")])

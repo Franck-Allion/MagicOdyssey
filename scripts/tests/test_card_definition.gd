@@ -58,11 +58,17 @@ func _test_validation(asserts: TestAsserts) -> void:
 	card.base_max_hp = 2
 	for category: CardDefinition.CardType in [CardDefinition.CardType.SPELL, CardDefinition.CardType.EQUIPMENT]:
 		card.card_type = category
-		asserts.assert_equal(card.validate(), PackedStringArray([
+		var expected: PackedStringArray = [
 			"tribe must be NONE for Spells and Equipment.",
 			"Creature base stats must stay at their defaults for Spells and Equipment.",
 			"allowed_slots is only applicable to Creatures.",
-		]), "Reject all Creature-only fields on a noncreature")
+		]
+		if category == CardDefinition.CardType.SPELL:
+			expected.append("A Spell requires a chosen card target.")
+			expected.append("A Spell requires a cast ability.")
+		else:
+			expected.append("Equipment requires one chosen allied Creature as its bearer.")
+		asserts.assert_equal(card.validate(), expected, "Reject Creature fields and missing play data")
 
 
 func _test_fixtures(asserts: TestAsserts) -> void:

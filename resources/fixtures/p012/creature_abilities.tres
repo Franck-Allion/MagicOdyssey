@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/catalog/target_spec.gd" id="target"]
+[ext_resource type="Script" path="res://scripts/catalog/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://scripts/catalog/effect_operation.gd" id="effect"]
+[ext_resource type="Script" path="res://scripts/catalog/duration_spec.gd" id="duration"]
+[ext_resource type="Script" path="res://scripts/catalog/condition_spec.gd" id="condition"]
+[ext_resource type="Script" path="res://scripts/catalog/cost_spec.gd" id="cost"]
+
+[sub_resource type="Resource" id="ally"]
+script = ExtResource("target")
+relation = 1
+
+[sub_resource type="Resource" id="self"]
+script = ExtResource("target")
+selection = 1
+
+[sub_resource type="Resource" id="mana"]
+script = ExtResource("cost")
+mana = 1
+
+[sub_resource type="Resource" id="attack_row"]
+script = ExtResource("condition")
+
+[sub_resource type="Resource" id="in_row"]
+script = ExtResource("duration")
+kind = 3
+
+[sub_resource type="Resource" id="permanent"]
+script = ExtResource("duration")
+
+[sub_resource type="Resource" id="heal"]
+script = ExtResource("effect")
+op_code = 1
+int_value = 2
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("effect")
+op_code = 3
+int_value = 1
+stat_type = 0
+duration = SubResource("in_row")
+
+[sub_resource type="Resource" id="shield"]
+script = ExtResource("effect")
+op_code = 2
+int_value = 2
+duration = SubResource("permanent")
+
+[sub_resource type="Resource" id="active"]
+script = ExtResource("ability")
+mode = 1
+activation_cost = SubResource("mana")
+target_spec = SubResource("ally")
+operations = Array[ExtResource("effect")]([SubResource("heal")])
+
+[sub_resource type="Resource" id="passive"]
+script = ExtResource("ability")
+target_spec = SubResource("self")
+condition = SubResource("attack_row")
+operations = Array[ExtResource("effect")]([SubResource("attack")])
+
+[sub_resource type="Resource" id="triggered"]
+script = ExtResource("ability")
+mode = 2
+trigger_event = 1
+target_spec = SubResource("self")
+operations = Array[ExtResource("effect")]([SubResource("shield")])
+
+[resource]
+script = ExtResource("card")
+definition_id = &"fixture_creature_abilities"
+display_name = "Fixture Creature Abilities"
+tribe = 1
+base_attack = 2
+base_max_hp = 4
+abilities = Array[ExtResource("ability")]([SubResource("active"), SubResource("passive"), SubResource("triggered")])

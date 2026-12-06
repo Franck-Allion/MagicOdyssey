@@ -1,10 +1,40 @@
-[gd_resource type="Resource" script_class="CardDefinition" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=11 format=3]
 
-[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/catalog/target_spec.gd" id="target"]
+[ext_resource type="Script" path="res://scripts/catalog/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://scripts/catalog/effect_operation.gd" id="effect"]
+[ext_resource type="Script" path="res://scripts/catalog/duration_spec.gd" id="duration"]
+
+[sub_resource type="Resource" id="allied"]
+script = ExtResource("target")
+relation = 1
+
+[sub_resource type="Resource" id="bearer"]
+script = ExtResource("target")
+selection = 2
+
+[sub_resource type="Resource" id="equipped"]
+script = ExtResource("duration")
+kind = 2
+
+[sub_resource type="Resource" id="modifier"]
+script = ExtResource("effect")
+op_code = 3
+int_value = 2
+stat_type = 0
+duration = SubResource("equipped")
+
+[sub_resource type="Resource" id="passive"]
+script = ExtResource("ability")
+target_spec = SubResource("bearer")
+operations = Array[ExtResource("effect")]([SubResource("modifier")])
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("card")
 definition_id = &"fixture_equipment"
 display_name = "Fixture Equipment"
 card_type = 2
 mana_cost = 3
+target_spec = SubResource("allied")
+abilities = Array[ExtResource("ability")]([SubResource("passive")])

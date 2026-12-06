@@ -52,6 +52,8 @@ func _init() -> void:
 func _run_registered_suites(asserts: TestAsserts, failure_mode: bool) -> void:
 	print("[RUN] TestCardDefinition")
 	preload("res://scripts/tests/test_card_definition.gd").new().run_suite(asserts)
+	print("[RUN] TestEffectResources")
+	preload("res://scripts/tests/test_effect_resources.gd").new().run_suite(asserts)
 	print("[RUN] TestInspection")
 	var inspection_suite: TestInspection = preload("res://scripts/tests/test_inspection.gd").new()
 	inspection_suite.run_suite(asserts, failure_mode)

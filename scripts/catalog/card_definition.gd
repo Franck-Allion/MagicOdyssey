@@ -21,6 +21,10 @@ enum SlotType { WEAPON, PROTECTION }
 @export var base_armor: int = 0
 @export var allowed_slots: Array[SlotType] = []
 
+@export_group("Effects")
+@export var target_spec: TargetSpec
+@export var abilities: Array[AbilityDefinition] = []
+
 @export_group("Presentation")
 @export var illustration: Texture2D
 @export var frame_style: StringName = &"standard"
@@ -53,7 +57,61 @@ func validate() -> PackedStringArray:
 				errors.append("allowed_slots is only applicable to Creatures.")
 		_:
 			errors.append("card_type must be a defined CardType.")
+	_validate_effects(errors)
 	return errors
+
+
+func _validate_effects(errors: PackedStringArray) -> void:
+	if target_spec != null:
+		for error: String in target_spec.validate():
+			errors.append("target_spec: " + error)
+	match card_type:
+		CardType.CREATURE:
+			if target_spec != null:
+				errors.append("Creature abilities declare their own targets.")
+		CardType.SPELL:
+			if target_spec == null or target_spec.selection != TargetSpec.Selection.CHOSEN:
+				errors.append("A Spell requires a chosen card target.")
+			if abilities.is_empty():
+				errors.append("A Spell requires a cast ability.")
+		CardType.EQUIPMENT:
+			if target_spec == null or (
+				target_spec.kind != TargetSpec.Kind.CREATURE
+				or target_spec.selection != TargetSpec.Selection.CHOSEN
+				or target_spec.relation != TargetSpec.Relation.ALLIED
+				or target_spec.count != 1
+			):
+				errors.append("Equipment requires one chosen allied Creature as its bearer.")
+
+	var cast_target: TargetSpec = target_spec if card_type == CardType.SPELL else null
+	for index: int in abilities.size():
+		var ability: AbilityDefinition = abilities[index]
+		if ability == null:
+			errors.append("abilities[%d] is required." % index)
+			continue
+		for error: String in ability.validate(cast_target):
+			errors.append("abilities[%d]: %s" % [index, error])
+		if card_type == CardType.SPELL and (
+			ability.mode != AbilityDefinition.AbilityMode.ACTIVE
+			or ability.activation_cost != null or ability.condition != null
+		):
+			errors.append("abilities[%d]: A Spell casts using its card cost and has no Creature row condition." % index)
+		_validate_ability_context(ability, cast_target, index, errors)
+
+
+func _validate_ability_context(ability: AbilityDefinition, cast_target: TargetSpec, index: int, errors: PackedStringArray) -> void:
+	var fallback: TargetSpec = ability.target_spec if ability.target_spec != null else cast_target
+	for operation: EffectOperation in ability.operations:
+		if operation == null:
+			continue
+		var target: TargetSpec = operation.effective_target(fallback)
+		if target != null:
+			if target.selection == TargetSpec.Selection.BEARER and card_type != CardType.EQUIPMENT:
+				errors.append("abilities[%d]: BEARER requires an Equipment source." % index)
+			if target.selection == TargetSpec.Selection.SELF and card_type != CardType.CREATURE:
+				errors.append("abilities[%d]: SELF requires a Creature source." % index)
+		if operation.duration != null and operation.duration.kind == DurationSpec.Kind.WHILE_EQUIPPED and card_type != CardType.EQUIPMENT:
+			errors.append("abilities[%d]: WHILE_EQUIPPED requires an Equipment source." % index)
 
 
 func _validate_creature(errors: PackedStringArray) -> void:
