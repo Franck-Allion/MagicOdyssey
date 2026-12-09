@@ -10,7 +10,7 @@ extends Resource
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if mana < 0:
-		errors.append("Activation mana must be nonnegative.")
+		errors.append("mana: Activation mana must be nonnegative.")
 	if charges < 0:
-		errors.append("Activation charges must be nonnegative.")
+		errors.append("charges: Activation charges must be nonnegative.")
 	return errors

@@ -32,11 +32,11 @@ func _test_validation(asserts: TestAsserts) -> void:
 	card.base_max_hp = 0
 	card.base_armor = -1
 	asserts.assert_equal(card.validate(), PackedStringArray([
-		"mana_cost must be between 0 and 20.",
-		"tribe must be a defined Creature tribe.",
-		"base_attack must be nonnegative.",
-		"base_max_hp must be positive.",
-		"base_armor must be nonnegative.",
+		"mana_cost: Must be between 0 and 20.",
+		"tribe: Must be a defined Creature tribe.",
+		"base_attack: Must be nonnegative.",
+		"base_max_hp: Must be positive.",
+		"base_armor: Must be nonnegative.",
 	]), "Identify invalid Creature fields")
 
 	card.tribe = CardDefinition.Tribe.ELF
@@ -59,15 +59,15 @@ func _test_validation(asserts: TestAsserts) -> void:
 	for category: CardDefinition.CardType in [CardDefinition.CardType.SPELL, CardDefinition.CardType.EQUIPMENT]:
 		card.card_type = category
 		var expected: PackedStringArray = [
-			"tribe must be NONE for Spells and Equipment.",
-			"Creature base stats must stay at their defaults for Spells and Equipment.",
-			"allowed_slots is only applicable to Creatures.",
+			"tribe: Must be NONE for Spells and Equipment.",
+			"base_max_hp: Must stay at its default for Spells and Equipment.",
+			"allowed_slots: Only applicable to Creatures.",
 		]
 		if category == CardDefinition.CardType.SPELL:
-			expected.append("A Spell requires a chosen card target.")
-			expected.append("A Spell requires a cast ability.")
+			expected.append("target_spec: A Spell requires a chosen card target.")
+			expected.append("abilities: A Spell requires a cast ability.")
 		else:
-			expected.append("Equipment requires one chosen allied Creature as its bearer.")
+			expected.append("target_spec: Equipment requires one chosen allied Creature as its bearer.")
 		asserts.assert_equal(card.validate(), expected, "Reject Creature fields and missing play data")
 
 
@@ -82,7 +82,7 @@ func _test_fixtures(asserts: TestAsserts) -> void:
 	var dragon: CardDefinition = _load_fixture("invalid_dragon.tres")
 	if asserts.assert_true(dragon != null, "Load invalid Dragon fixture"):
 		asserts.assert_equal(dragon.validate(), PackedStringArray([
-			"Dragons cannot have equipment slots (Q253).",
+			"allowed_slots: Dragons cannot have equipment slots (Q253).",
 		]), "Reject printed Dragon equipment capacity")
 		dragon.allowed_slots.clear()
 		asserts.assert_true(dragon.validate().is_empty(), "Dragon with empty capacity is valid")

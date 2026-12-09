@@ -8,4 +8,4 @@ enum Row { ATTACK, DEFENSE }
 
 
 func validate() -> PackedStringArray:
-	return [] if Row.values().has(required_row) else ["Condition row must be ATTACK or DEFENSE."]
+	return [] if Row.values().has(required_row) else ["required_row: Condition row must be ATTACK or DEFENSE."]

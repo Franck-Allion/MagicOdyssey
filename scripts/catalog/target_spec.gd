@@ -20,25 +20,30 @@ enum Zone { NONE, DECK, HAND, BOARD, DISCARD, BANISHED }
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	if (
-		not Kind.values().has(kind) or not Selection.values().has(selection)
-		or not Relation.values().has(relation) or not Row.values().has(row)
-		or not Zone.values().has(zone)
-	):
-		errors.append("Target contains an unknown kind, selection, relation, row or zone.")
+	if not Kind.values().has(kind):
+		errors.append("kind: Unknown target kind.")
+	if not Selection.values().has(selection):
+		errors.append("selection: Unknown target selection.")
+	if not Relation.values().has(relation):
+		errors.append("relation: Unknown target relation.")
+	if not Row.values().has(row):
+		errors.append("row: Unknown target row.")
+	if not Zone.values().has(zone):
+		errors.append("zone: Unknown target zone.")
 	if count < 1:
-		errors.append("Target count must be positive.")
+		errors.append("count: Target count must be positive.")
 	if column < 0 or column > 6:
-		errors.append("Target column must be between 0 and 6.")
+		errors.append("column: Target column must be between 0 and 6.")
 	if kind != Kind.CREATURE and kind != Kind.EMPTY_SLOT and (row != Row.ANY or column != 0):
-		errors.append("Only Creature and empty slot targets have battlefield coordinates.")
+		var field: String = "row" if row != Row.ANY else "column"
+		errors.append(field + ": Only Creature and empty slot targets have battlefield coordinates.")
 	if kind == Kind.CARD_COPY:
 		if zone == Zone.NONE or zone == Zone.BOARD:
-			errors.append("Card copy targets require a non-board zone. Use a Creature target for the board.")
+			errors.append("zone: Card copy targets require a non-board zone. Use a Creature target for the board.")
 	elif zone != Zone.NONE:
-		errors.append("Only card copy targets declare a zone.")
+		errors.append("zone: Only card copy targets declare a zone.")
 	if selection != Selection.CHOSEN and (
 		kind != Kind.CREATURE or count != 1 or relation != Relation.ANY or row != Row.ANY or column != 0
 	):
-		errors.append("SELF and BEARER each identify one Creature without extra filters.")
+		errors.append("selection: SELF and BEARER each identify one Creature without extra filters.")
 	return errors

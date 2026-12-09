@@ -5,7 +5,7 @@ extends Resource
 enum CardType { CREATURE, SPELL, EQUIPMENT }
 enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 enum Tribe { NONE, HUMAN, ELF, DWARF, DRAGON }
-enum SlotType { WEAPON, PROTECTION }
+enum SlotType { WEAPON = 0, PROTECTION = 1 }
 
 @export var definition_id: StringName = &""
 @export var display_name: String = ""
@@ -35,28 +35,32 @@ func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
 	var identity: String = String(definition_id)
 	if identity.is_empty() or identity != identity.strip_edges():
-		errors.append("definition_id must be nonempty and have no surrounding whitespace.")
+		errors.append("definition_id: Must be nonempty and have no surrounding whitespace.")
 	if display_name.strip_edges().is_empty():
-		errors.append("display_name is required.")
+		errors.append("display_name: Required.")
 	if not Rarity.values().has(rarity):
-		errors.append("rarity must be a defined Rarity.")
+		errors.append("rarity: Must be a defined Rarity.")
 	if mana_cost < 0 or mana_cost > 20:
-		errors.append("mana_cost must be between 0 and 20.")
+		errors.append("mana_cost: Must be between 0 and 20.")
 	if String(frame_style).strip_edges().is_empty():
-		errors.append("frame_style is required.")
+		errors.append("frame_style: Required.")
 
 	match card_type:
 		CardType.CREATURE:
 			_validate_creature(errors)
 		CardType.SPELL, CardType.EQUIPMENT:
 			if tribe != Tribe.NONE:
-				errors.append("tribe must be NONE for Spells and Equipment.")
-			if base_attack != 0 or base_max_hp != 1 or base_armor != 0:
-				errors.append("Creature base stats must stay at their defaults for Spells and Equipment.")
+				errors.append("tribe: Must be NONE for Spells and Equipment.")
+			if base_attack != 0:
+				errors.append("base_attack: Must stay at its default for Spells and Equipment.")
+			if base_max_hp != 1:
+				errors.append("base_max_hp: Must stay at its default for Spells and Equipment.")
+			if base_armor != 0:
+				errors.append("base_armor: Must stay at its default for Spells and Equipment.")
 			if not allowed_slots.is_empty():
-				errors.append("allowed_slots is only applicable to Creatures.")
+				errors.append("allowed_slots: Only applicable to Creatures.")
 		_:
-			errors.append("card_type must be a defined CardType.")
+			errors.append("card_type: Must be a defined CardType.")
 	_validate_effects(errors)
 	return errors
 
@@ -64,16 +68,16 @@ func validate() -> PackedStringArray:
 func _validate_effects(errors: PackedStringArray) -> void:
 	if target_spec != null:
 		for error: String in target_spec.validate():
-			errors.append("target_spec: " + error)
+			errors.append("target_spec." + error)
 	match card_type:
 		CardType.CREATURE:
 			if target_spec != null:
-				errors.append("Creature abilities declare their own targets.")
+				errors.append("target_spec: Creature abilities declare their own targets.")
 		CardType.SPELL:
 			if target_spec == null or target_spec.selection != TargetSpec.Selection.CHOSEN:
-				errors.append("A Spell requires a chosen card target.")
+				errors.append("target_spec: A Spell requires a chosen card target.")
 			if abilities.is_empty():
-				errors.append("A Spell requires a cast ability.")
+				errors.append("abilities: A Spell requires a cast ability.")
 		CardType.EQUIPMENT:
 			if target_spec == null or (
 				target_spec.kind != TargetSpec.Kind.CREATURE
@@ -81,51 +85,61 @@ func _validate_effects(errors: PackedStringArray) -> void:
 				or target_spec.relation != TargetSpec.Relation.ALLIED
 				or target_spec.count != 1
 			):
-				errors.append("Equipment requires one chosen allied Creature as its bearer.")
+				errors.append("target_spec: Equipment requires one chosen allied Creature as its bearer.")
 
 	var cast_target: TargetSpec = target_spec if card_type == CardType.SPELL else null
 	for index: int in abilities.size():
 		var ability: AbilityDefinition = abilities[index]
 		if ability == null:
-			errors.append("abilities[%d] is required." % index)
+			errors.append("abilities[%d]: Required." % index)
 			continue
 		for error: String in ability.validate(cast_target):
-			errors.append("abilities[%d]: %s" % [index, error])
-		if card_type == CardType.SPELL and (
-			ability.mode != AbilityDefinition.AbilityMode.ACTIVE
-			or ability.activation_cost != null or ability.condition != null
-		):
-			errors.append("abilities[%d]: A Spell casts using its card cost and has no Creature row condition." % index)
+			errors.append("abilities[%d].%s" % [index, error])
+		if card_type == CardType.SPELL:
+			if ability.mode != AbilityDefinition.AbilityMode.ACTIVE:
+				errors.append("abilities[%d].mode: A Spell casts in ACTIVE mode." % index)
+			if ability.activation_cost != null:
+				errors.append("abilities[%d].activation_cost: A Spell uses its printed card cost." % index)
+			if ability.condition != null:
+				errors.append("abilities[%d].condition: A Spell has no Creature row condition." % index)
 		_validate_ability_context(ability, cast_target, index, errors)
 
 
 func _validate_ability_context(ability: AbilityDefinition, cast_target: TargetSpec, index: int, errors: PackedStringArray) -> void:
 	var fallback: TargetSpec = ability.target_spec if ability.target_spec != null else cast_target
-	for operation: EffectOperation in ability.operations:
+	for operation_index: int in ability.operations.size():
+		var operation: EffectOperation = ability.operations[operation_index]
 		if operation == null:
 			continue
 		var target: TargetSpec = operation.effective_target(fallback)
+		var operation_path: String = "abilities[%d].operations[%d]" % [index, operation_index]
 		if target != null:
+			var target_path: String = "target_spec"
+			if operation.target_spec != null:
+				target_path = operation_path + ".target_spec"
+			elif ability.target_spec != null:
+				target_path = "abilities[%d].target_spec" % index
 			if target.selection == TargetSpec.Selection.BEARER and card_type != CardType.EQUIPMENT:
-				errors.append("abilities[%d]: BEARER requires an Equipment source." % index)
+				errors.append(target_path + ".selection: BEARER requires an Equipment source.")
 			if target.selection == TargetSpec.Selection.SELF and card_type != CardType.CREATURE:
-				errors.append("abilities[%d]: SELF requires a Creature source." % index)
+				errors.append(target_path + ".selection: SELF requires a Creature source.")
 		if operation.duration != null and operation.duration.kind == DurationSpec.Kind.WHILE_EQUIPPED and card_type != CardType.EQUIPMENT:
-			errors.append("abilities[%d]: WHILE_EQUIPPED requires an Equipment source." % index)
+			errors.append(operation_path + ".duration.kind: WHILE_EQUIPPED requires an Equipment source.")
 
 
 func _validate_creature(errors: PackedStringArray) -> void:
 	if tribe == Tribe.NONE or not Tribe.values().has(tribe):
-		errors.append("tribe must be a defined Creature tribe.")
+		errors.append("tribe: Must be a defined Creature tribe.")
 	if base_attack < 0:
-		errors.append("base_attack must be nonnegative.")
+		errors.append("base_attack: Must be nonnegative.")
 	if base_max_hp < 1:
-		errors.append("base_max_hp must be positive.")
+		errors.append("base_max_hp: Must be positive.")
 	if base_armor < 0:
-		errors.append("base_armor must be nonnegative.")
+		errors.append("base_armor: Must be nonnegative.")
 	if tribe == Tribe.DRAGON and not allowed_slots.is_empty():
-		errors.append("Dragons cannot have equipment slots (Q253).")
-	for slot: SlotType in allowed_slots:
+		errors.append("allowed_slots: Dragons cannot have equipment slots (Q253).")
+	for index: int in allowed_slots.size():
+		var slot: SlotType = allowed_slots[index]
 		if not SlotType.values().has(slot) or allowed_slots.count(slot) > 1:
-			errors.append("allowed_slots must contain distinct Weapon or Protection slots.")
+			errors.append("allowed_slots[%d]: Slots must be distinct Weapon or Protection slots." % index)
 			break

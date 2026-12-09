@@ -16,4 +16,4 @@ enum Kind {
 
 
 func validate() -> PackedStringArray:
-	return [] if Kind.values().has(kind) else ["Duration kind must be defined."]
+	return [] if Kind.values().has(kind) else ["kind: Duration kind must be defined."]

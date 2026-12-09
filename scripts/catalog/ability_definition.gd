@@ -28,35 +28,38 @@ enum TriggerEvent {
 func validate(card_target: TargetSpec = null) -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if not AbilityMode.values().has(mode):
-		errors.append("Ability mode must be defined.")
+		errors.append("mode: Ability mode must be defined.")
 	if activation_cost != null:
-		errors.append_array(activation_cost.validate())
+		for error: String in activation_cost.validate():
+			errors.append("activation_cost." + error)
 		if mode != AbilityMode.ACTIVE:
-			errors.append("Only active abilities accept activation costs.")
+			errors.append("activation_cost: Only active abilities accept activation costs.")
 	if not TriggerEvent.values().has(trigger_event):
-		errors.append("Trigger event must be defined.")
+		errors.append("trigger_event: Must be defined.")
 	elif (mode == AbilityMode.TRIGGERED) != (trigger_event != TriggerEvent.NONE):
-		errors.append("Triggered abilities require an event. Other modes leave it unset.")
+		errors.append("trigger_event: Triggered abilities require an event. Other modes leave it unset.")
 	if target_spec != null:
-		errors.append_array(target_spec.validate())
+		for error: String in target_spec.validate():
+			errors.append("target_spec." + error)
 	if condition != null:
-		errors.append_array(condition.validate())
+		for error: String in condition.validate():
+			errors.append("condition." + error)
 	if operations.is_empty():
-		errors.append("Ability requires at least one operation.")
+		errors.append("operations: Ability requires at least one operation.")
 
 	var fallback: TargetSpec = target_spec if target_spec != null else card_target
 	for index: int in operations.size():
 		var operation: EffectOperation = operations[index]
 		if operation == null:
-			errors.append("operations[%d] is required." % index)
+			errors.append("operations[%d]: Required." % index)
 			continue
 		for error: String in operation.validate(fallback):
-			errors.append("operations[%d]: %s" % [index, error])
+			errors.append("operations[%d].%s" % [index, error])
 		var target: TargetSpec = operation.effective_target(fallback)
 		if mode != AbilityMode.ACTIVE and target != null and target.selection == TargetSpec.Selection.CHOSEN:
-			errors.append("operations[%d]: Automatic abilities require implicit targets." % index)
+			errors.append("operations[%d].effective_target: Automatic abilities require implicit targets." % index)
 		if mode == AbilityMode.PASSIVE and operation.op_code != EffectOperation.OpCode.MODIFY_STAT:
-			errors.append("operations[%d]: Passive abilities describe continuous stat modifiers." % index)
+			errors.append("operations[%d].op_code: Passive abilities describe continuous stat modifiers." % index)
 		_validate_duration(operation.duration, index, errors)
 	return errors
 
@@ -65,9 +68,9 @@ func _validate_duration(duration: DurationSpec, index: int, errors: PackedString
 	if duration == null:
 		return
 	if duration.kind == DurationSpec.Kind.WHILE_CONDITION_MET and condition == null:
-		errors.append("operations[%d]: WHILE_CONDITION_MET requires an ability condition." % index)
+		errors.append("operations[%d].duration.kind: WHILE_CONDITION_MET requires an ability condition." % index)
 	if mode == AbilityMode.PASSIVE:
 		if duration.kind == DurationSpec.Kind.UNTIL_TURN_END or duration.kind == DurationSpec.Kind.UNTIL_NEXT_TURN_START:
-			errors.append("operations[%d]: A continuous passive cannot use a turn expiration." % index)
+			errors.append("operations[%d].duration.kind: A continuous passive cannot use a turn expiration." % index)
 		elif condition != null and duration.kind == DurationSpec.Kind.PERMANENT:
-			errors.append("operations[%d]: A conditional passive requires a condition or equipment lifetime." % index)
+			errors.append("operations[%d].duration.kind: A conditional passive requires a condition or equipment lifetime." % index)
