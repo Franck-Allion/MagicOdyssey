@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+
+[resource]
+script = ExtResource("card")
+definition_id = &"dragon_whelp"
+display_name = "Ember Whelp"
+card_type = 0
+tribe = 4
+mana_cost = 3
+base_attack = 4
+base_max_hp = 3
+base_armor = 0
+allowed_slots = Array[int]([])

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/catalog/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://scripts/catalog/effect_operation.gd" id="effect"]
+[ext_resource type="Script" path="res://scripts/catalog/target_spec.gd" id="target"]
+[ext_resource type="Script" path="res://scripts/catalog/condition_spec.gd" id="condition"]
+[ext_resource type="Script" path="res://scripts/catalog/duration_spec.gd" id="duration"]
+
+[sub_resource type="Resource" id="self"]
+script = ExtResource("target")
+selection = 1
+
+[sub_resource type="Resource" id="defense_row"]
+script = ExtResource("condition")
+required_row = 1
+
+[sub_resource type="Resource" id="while_in_row"]
+script = ExtResource("duration")
+kind = 3
+
+[sub_resource type="Resource" id="armor_bonus"]
+script = ExtResource("effect")
+op_code = 3
+int_value = 1
+stat_type = 2
+duration = SubResource("while_in_row")
+
+[sub_resource type="Resource" id="positional_passive"]
+script = ExtResource("ability")
+mode = 0
+target_spec = SubResource("self")
+condition = SubResource("defense_row")
+operations = Array[ExtResource("effect")]([SubResource("armor_bonus")])
+metadata/status = &"PROPOSAL"
+
+[resource]
+script = ExtResource("card")
+definition_id = &"elf_sentinel"
+display_name = "Mist Sentinel"
+card_type = 0
+tribe = 2
+mana_cost = 4
+base_attack = 3
+base_max_hp = 5
+base_armor = 0
+allowed_slots = Array[int]([0, 1])
+abilities = Array[ExtResource("ability")]([SubResource("positional_passive")])
