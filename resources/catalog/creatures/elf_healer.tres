@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CardDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/catalog/card_definition.gd" id="card"]
+[ext_resource type="Script" path="res://scripts/catalog/ability_definition.gd" id="ability"]
+[ext_resource type="Script" path="res://scripts/catalog/effect_operation.gd" id="effect"]
+[ext_resource type="Script" path="res://scripts/catalog/target_spec.gd" id="target"]
+[ext_resource type="Script" path="res://scripts/catalog/cost_spec.gd" id="cost"]
+
+[sub_resource type="Resource" id="allied_creature"]
+script = ExtResource("target")
+kind = 0
+selection = 0
+relation = 1
+count = 1
+
+[sub_resource type="Resource" id="mana"]
+script = ExtResource("cost")
+mana = 1
+
+[sub_resource type="Resource" id="heal"]
+script = ExtResource("effect")
+op_code = 1
+int_value = 2
+
+[sub_resource type="Resource" id="active_heal"]
+script = ExtResource("ability")
+mode = 1
+activation_cost = SubResource("mana")
+target_spec = SubResource("allied_creature")
+operations = Array[ExtResource("effect")]([SubResource("heal")])
+metadata/status = &"CONFIG"
+
+[resource]
+script = ExtResource("card")
+definition_id = &"elf_healer"
+display_name = "Woodland Healer"
+card_type = 0
+tribe = 2
+mana_cost = 3
+base_attack = 1
+base_max_hp = 4
+base_armor = 0
+allowed_slots = Array[int]([0, 1])
+abilities = Array[ExtResource("ability")]([SubResource("active_heal")])

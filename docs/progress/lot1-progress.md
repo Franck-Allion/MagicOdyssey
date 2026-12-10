@@ -88,7 +88,7 @@
 | **P011** | Define `CardDefinition` | **COMPLETED / TECH PASS** | Typed, Inspector-editable printed data with category validation and Q253 slot restrictions. 43 focused and 4,076 full native assertions passed, exit 0. [Contract and verification](p011-card-definition.md). | — |
 | **P012** | Ability & Operation Resources | **COMPLETED / TECH PASS** | Typed ability, target, cost, condition, duration and atomic operation resources with nested CardDefinition validation. 105 focused and 4,181 native assertions passed, exit 0. [Contract and verification](p012-ability-resources.md). | — |
 | **P013** | Catalog Validator | **COMPLETED / TECH PASS** | Deterministic two-pass `CardCatalog`, indexed diagnostics, atomic reload and SUMMON reference checks. L1-B32 rejection verified. 89 focused and 4,270 native assertions passed, exit 0. Windows release probe passed with binary resource remapping. [Contract and verification](p013-card-catalog.md). | — |
-| **P014** | Define First 5 Creatures | **TODO** | `.tres` resources for Humans & Elves (`human_recruit` .. `elf_healer`). | — |
+| **P014** | Define First 5 Creatures | **COMPLETED / TECH PASS** | Five official definitions loaded by `CardCatalog` with zero diagnostics. Catalog values and ability status tags verified. 91 focused and 4,361 native assertions passed, exit 0. [Contract and verification](p014-first-creatures.md). | — |
 | **P015** | Define Next 5 Creatures | **TODO** | `.tres` resources for Elves, Dwarves, Dragons; 0 slots for Dragons. | — |
 | **P016** | Define 4 Spells | **TODO** | `.tres` resources for Fireball, Mending Light, Arcane Barrier, Martial Blessing. | — |
 | **P017** | Define 2 Equipments | **TODO** | `.tres` resources for Runic Blade (`WEAPON`) and Bastion Armor (`PROTECTION`). | — |
